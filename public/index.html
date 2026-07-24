@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안전한 중고 거래 플랫폼 - SecureMarket</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 배경 장식용 그라데이션 오라 -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- 메인 레이아웃 컨테이너 -->
+  <div class="app-container">
+    
+    <!-- 1. 상단 네비게이션 바 -->
+    <header class="main-header glass-panel">
+      <div class="header-logo" id="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>SecureMarket</span>
+      </div>
+
+      <!-- 검색 바 -->
+      <div class="header-search">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="안전하게 검증된 상품 검색...">
+        </div>
+      </div>
+
+      <!-- 메뉴 버튼 영역 -->
+      <nav class="header-nav">
+        <button class="nav-btn active" id="btn-nav-market">
+          <span>장터보기</span>
+        </button>
+        <button class="nav-btn hide-auth" id="btn-nav-create" style="display: none;">
+          <span>상품등록</span>
+        </button>
+        <button class="nav-btn hide-auth" id="btn-nav-chats" style="display: none;">
+          <span>채팅함</span>
+          <span class="badge" id="chat-badge" style="display: none;">0</span>
+        </button>
+        <button class="nav-btn admin-only" id="btn-nav-admin" style="display: none;">
+          <span>관리자 대시보드</span>
+        </button>
+      </nav>
+
+      <!-- 사용자 세션 정보 및 로그아웃 -->
+      <div class="header-user-menu">
+        <div id="user-profile-widget" style="display: none;">
+          <div class="wallet-pill" id="btn-view-wallet">
+            <svg class="wallet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+              <line x1="12" y1="4" x2="12" y2="20"></line>
+            </svg>
+            <span id="wallet-balance">0 KRW</span>
+          </div>
+          <span class="user-name" id="user-display-name">사용자</span>
+          <button class="logout-btn" id="btn-logout" title="로그아웃">
+            <svg class="logout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+          </button>
+        </div>
+        <button class="login-btn show-unauth" id="btn-nav-login">
+          로그인 / 가입
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. 주 메인 콘텐츠 영역 (동적 뷰 전환) -->
+    <main class="main-content" id="main-content">
+      
+      <!-- [VIEW 1: 상품 장터 목록] -->
+      <section class="app-view active" id="view-market">
+        <div class="view-header">
+          <h2>실시간 안전 판매 상품</h2>
+          <span class="text-muted" id="search-result-label"></span>
+        </div>
+        <div class="products-grid" id="products-list-container">
+          <!-- JS로 상품 카드 동적 추가 -->
+        </div>
+      </section>
+
+      <!-- [VIEW 2: 상품 상세 보기] -->
+      <section class="app-view" id="view-product-detail" style="display: none;">
+        <div class="back-link-wrapper">
+          <button class="back-btn" id="btn-detail-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>목록으로 돌아가기</span>
+          </button>
+        </div>
+        <div class="product-detail-layout glass-panel" id="product-detail-container">
+          <!-- JS로 상품 상세 데이터 동적 바인딩 -->
+        </div>
+      </section>
+
+      <!-- [VIEW 3: 상품 등록 등록 폼] -->
+      <section class="app-view" id="view-create-product" style="display: none;">
+        <div class="form-container glass-panel">
+          <div class="form-header">
+            <h2>중고 상품 판매 등록</h2>
+            <p>보안 규정에 의거하여 JPEG, PNG, WebP 이미지 포맷만 업로드 가능하며, 제목과 내용은 안전하게 필터링됩니다.</p>
+          </div>
+          <form id="form-product" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="prod-title">상품 제목</label>
+              <input type="text" id="prod-title" required placeholder="상품 제목을 입력하세요 (최대 50자)">
+            </div>
+            
+            <div class="form-group">
+              <label for="prod-price">판매 가격 (KRW)</label>
+              <input type="number" id="prod-price" min="0" required placeholder="가격을 입력하세요 (예: 50000)">
+            </div>
+
+            <div class="form-group">
+              <label for="prod-description">상품 상세 설명</label>
+              <textarea id="prod-description" required rows="6" placeholder="상품에 대한 규격, 상태, 전달 방식 등을 입력하세요."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>상품 이미지 업로드</label>
+              <div class="image-upload-zone" id="upload-zone">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+                <span class="upload-text">마우스로 클릭하여 이미지를 첨부해 주세요. (최대 5MB)</span>
+                <input type="file" id="prod-image-file" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <div class="preview-wrapper" id="upload-preview" style="display: none;"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="btn-submit-product">상품 등록하기</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- [VIEW 4: 1:1 안전 채팅방] -->
+      <section class="app-view" id="view-chats" style="display: none;">
+        <div class="chats-layout glass-panel">
+          <!-- 왼쪽: 채팅방 리스트 -->
+          <div class="chats-sidebar">
+            <div class="sidebar-header">
+              <h3>진행 중인 대화</h3>
+            </div>
+            <div class="conversations-list" id="conversations-list-container">
+              <!-- JS로 대화 상대방 목록 동적 주입 -->
+            </div>
+          </div>
+          <!-- 오른쪽: 1:1 대화 본문 -->
+          <div class="chats-body">
+            <div class="chat-header" id="chat-active-header">
+              <span class="text-muted">대화 상대를 선택해 주세요.</span>
+            </div>
+            <div class="chat-messages-area" id="chat-messages-container">
+              <!-- JS로 메시지 목록 렌더링 -->
+              <div class="chat-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <p>구매 혹은 네고 문의를 진행할 대화방을 선택해 주세요.</p>
+              </div>
+            </div>
+            <!-- 메시지 입력 영역 -->
+            <form class="chat-input-bar" id="chat-send-form" style="display: none;">
+              <input type="text" id="chat-message-input" placeholder="안전 메시지 송신 (XSS 자동 정화)..." required>
+              <button type="submit" class="chat-send-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- [VIEW 5: 관리자 대시보드] -->
+      <section class="app-view" id="view-admin" style="display: none;">
+        <div class="admin-layout">
+          <div class="view-header">
+            <h2>관리자 제어 센터 (Admin Control Center)</h2>
+          </div>
+          
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" id="tab-btn-users">회원 권한 관리</button>
+            <button class="admin-tab-btn" id="tab-btn-reports">신고 처리 센터</button>
+          </div>
+
+          <!-- 어드민 탭 1: 회원 관리 -->
+          <div class="admin-tab-content active" id="admin-tab-users-view">
+            <div class="glass-panel table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>UID</th>
+                    <th>사용자명</th>
+                    <th>권한</th>
+                    <th>가상 자산 잔액</th>
+                    <th>계정 상태</th>
+                    <th>동작</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body">
+                  <!-- 회원 리스트 동적 주입 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 어드민 탭 2: 신고 내역 관리 -->
+          <div class="admin-tab-content" id="admin-tab-reports-view" style="display: none;">
+            <div class="glass-panel table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>신고번호</th>
+                    <th>신고자</th>
+                    <th>유형</th>
+                    <th>대상 ID</th>
+                    <th>신고 사유</th>
+                    <th>접수 일시</th>
+                    <th>동작</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reports-table-body">
+                  <!-- 신고 내역 동적 주입 -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [VIEW 6: 로그인 / 회원가입 인증 카드] -->
+      <section class="app-view" id="view-auth" style="display: none;">
+        <div class="auth-card glass-panel">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">로그인</button>
+            <button class="auth-tab" id="tab-register">회원가입</button>
+          </div>
+
+          <!-- 로그인 폼 -->
+          <form id="form-login" class="auth-form active">
+            <h2>플랫폼 로그인</h2>
+            <p class="form-desc">아이디와 비밀번호를 입력해 접속하세요.</p>
+            <div class="form-group">
+              <label for="login-username">아이디</label>
+              <input type="text" id="login-username" required placeholder="아이디 입력">
+            </div>
+            <div class="form-group">
+              <label for="login-password">비밀번호</label>
+              <input type="password" id="login-password" required placeholder="비밀번호 입력">
+            </div>
+            <button type="submit" class="submit-btn">로그인</button>
+          </form>
+
+          <!-- 회원가입 폼 -->
+          <form id="form-register" class="auth-form">
+            <h2>신규 회원가입</h2>
+            <p class="form-desc">보안 안전도가 높게 비밀번호를 구성해 가입하세요.</p>
+            <div class="form-group">
+              <label for="reg-username">아이디</label>
+              <input type="text" id="reg-username" required placeholder="영문자 및 숫자 조합 4~15자">
+            </div>
+            <div class="form-group">
+              <label for="reg-password">비밀번호</label>
+              <input type="password" id="reg-password" required placeholder="최소 8자 이상, 문자 및 숫자 포함">
+            </div>
+            <button type="submit" class="submit-btn">가입 신청</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- [VIEW 7: 가상 송금 지갑 이력 팝업/모달] -->
+      <div class="modal-overlay" id="wallet-modal" style="display: none;">
+        <div class="modal-card glass-panel">
+          <div class="modal-header">
+            <h3>나의 가상 지갑 및 자산 이력</h3>
+            <button class="close-modal-btn" id="btn-close-wallet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="balance-display">
+              <span class="label">보유 잔액</span>
+              <h2 id="modal-wallet-balance">0 KRW</h2>
+            </div>
+            <div class="transfer-history-wrapper">
+              <h4>최근 가상 자산 송수신 내역</h4>
+              <div class="history-list" id="wallet-history-list">
+                <!-- JS 동적 로드 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- 토스트 알림창 컨테이너 -->
+    <div class="toast-container" id="toast-container"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
